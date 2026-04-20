@@ -1,0 +1,157 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.18 0.01 240);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.01 240);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.01 240);
+  --primary: oklch(0.50 0.14 190);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.96 0.005 200);
+  --secondary-foreground: oklch(0.25 0.01 240);
+  --muted: oklch(0.95 0 0);
+  --muted-foreground: oklch(0.45 0.01 240);
+  --accent: oklch(0.55 0.10 165);
+  --accent-foreground: oklch(1 0 0);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.90 0.005 200);
+  --input: oklch(0.96 0 0);
+  --ring: oklch(0.50 0.14 190);
+  --chart-1: oklch(0.50 0.14 190);
+  --chart-2: oklch(0.55 0.10 165);
+  --chart-3: oklch(0.58 0.12 250);
+  --chart-4: oklch(0.65 0.14 55);
+  --chart-5: oklch(0.55 0.18 340);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.20 0.02 240);
+  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar-primary: oklch(0.50 0.14 190);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.30 0.02 240);
+  --sidebar-accent-foreground: oklch(0.96 0 0);
+  --sidebar-border: oklch(0.30 0.01 240);
+  --sidebar-ring: oklch(0.50 0.14 190);
+}
+
+.dark {
+  --background: #0f172a;
+  --foreground: #f8fafc;
+  --card: rgba(255, 255, 255, 0.05);
+  --card-foreground: #f8fafc;
+  --popover: #1e293b;
+  --popover-foreground: #f8fafc;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #334155;
+  --secondary-foreground: #f8fafc;
+  --muted: #334155;
+  --muted-foreground: #94a3b8;
+  --accent: #10b981;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #3b82f6;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Geist', 'sans-serif';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-3xl: 32px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .glass {
+    backdrop-filter: blur(20px);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-card {
+    backdrop-filter: blur(20px);
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 32px;
+    padding: 2rem;
+  }
+  
+  .mesh-gradient {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -10;
+    background-color: #0f172a;
+  }
+  
+  .mesh-1 {
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 40%;
+    height: 40%;
+    border-radius: 9999px;
+    background-color: rgba(37, 99, 235, 0.2);
+    filter: blur(120px);
+  }
+  
+  .mesh-2 {
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 40%;
+    height: 40%;
+    border-radius: 9999px;
+    background-color: rgba(225, 29, 72, 0.2);
+    filter: blur(120px);
+  }
+  
+  .mesh-3 {
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 30%;
+    height: 30%;
+    border-radius: 9999px;
+    background-color: rgba(16, 185, 129, 0.1);
+    filter: blur(100px);
+  }
+}
